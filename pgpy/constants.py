@@ -16,6 +16,7 @@ from pyasn1.type.univ import ObjectIdentifier
 from cryptography.hazmat.backends import openssl
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.ciphers import algorithms
+from cryptography.hazmat.decrepit.ciphers import algorithms as decrepit_algos
 
 from .types import FlagEnum
 from .decorators import classproperty
@@ -189,7 +190,7 @@ class SymmetricKeyAlgorithm(IntEnum):
     @property
     def cipher(self):
         bs = {SymmetricKeyAlgorithm.IDEA: algorithms.IDEA,
-              SymmetricKeyAlgorithm.TripleDES: algorithms.TripleDES,
+              SymmetricKeyAlgorithm.TripleDES: decrepit_algos.TripleDES if hasattr(decrepit_algos, "TripleDES") else algorithms.TripleDES,
               SymmetricKeyAlgorithm.CAST5: algorithms.CAST5,
               SymmetricKeyAlgorithm.Blowfish: algorithms.Blowfish,
               SymmetricKeyAlgorithm.AES128: algorithms.AES,
